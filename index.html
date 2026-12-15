@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madhavbaug Health Assessment | Book a Doctor Consultation</title>
+<meta name="description" content="Answer 9 quick questions and book a tele or video consultation with Madhavbaug doctors for heart disease, diabetes, hypertension and obesity.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%239A1330'/%3E%3Cpath d='M12 34h10l4-12 6 22 5-14 4 4h11' fill='none' stroke='%23FFFFFF' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* COLORS (hardcoded): maroon #9A1330 | teal #006789 | text #1B2A33 | soft bg #F4F9FB */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',Arial,sans-serif;color:#1B2A33;line-height:1.4;overflow-x:hidden;padding-bottom:64px;background:#FFFFFF}
+img{max-width:100%;display:block}a{text-decoration:none;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.15;font-weight:600}
+h2{font-size:24px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#006789;margin-bottom:8px}
+.sec{padding:44px 0}.soft{background:#F4F9FB}
+.sec-head{text-align:center;max-width:620px;margin:0 auto 26px}
+.sec-head p{color:#5A6B75;font-size:14px;margin-top:8px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-family:inherit;font-weight:600;font-size:15px;border-radius:50px;padding:13px 24px;transition:transform .25s,box-shadow .25s,background .25s}
+.btn-m{background:#9A1330;color:#FFFFFF;box-shadow:0 8px 20px rgba(154,19,48,.28)}
+.btn-m:hover{background:#7F0F27;transform:translateY(-2px)}
+.btn-o{background:#FFFFFF;color:#006789;border:1.5px solid #006789}.btn-o:hover{background:#006789;color:#FFFFFF}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.pulse{animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(154,19,48,.45)}70%{box-shadow:0 0 0 14px rgba(154,19,48,0)}100%{box-shadow:0 0 0 0 rgba(154,19,48,0)}}
+header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid #E3EEF2}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.logo img{height:38px;width:auto}
+.logo-fallback{display:none;align-items:center;gap:8px;font-weight:700;font-size:18px;color:#9A1330}
+.logo-fallback i{width:10px;height:10px;border-radius:50%;background:#006789;display:inline-block}
+.nav .btn{padding:9px 16px;font-size:13px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,#F4F9FB,#FFFFFF 60%);padding:28px 0 40px}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.33;animation:float 9s ease-in-out infinite}
+.b1{width:260px;height:260px;background:#006789;top:-80px;right:-80px}.b2{width:220px;height:220px;background:#9A1330;bottom:-90px;left:-70px;opacity:.2;animation-delay:-4s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(22px,-26px)}}
+.hero .wrap{position:relative;display:grid;gap:28px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#FFFFFF;border:1px solid #D5E6EC;color:#006789;font-size:12px;font-weight:500;padding:6px 12px;border-radius:50px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2EAF6B;animation:blink 1.6s infinite}@keyframes blink{50%{opacity:.3}}
+.hero h1{font-size:30px;margin:14px 0 10px}.hero h1 span{color:#9A1330}
+.lead{font-size:14.5px;color:#4A5B65;max-width:520px}
+.who{margin-top:18px;background:#FFFFFF;border:1px solid #E3EEF2;border-radius:18px;padding:14px;box-shadow:0 14px 36px rgba(0,103,137,.12)}
+.who b{display:block;font-size:13px;margin-bottom:10px;color:#4A5B65;font-weight:500}
+.who div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.who .btn{padding:12px 8px;font-size:14px}
+.mini{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#5A6B75}
+.mini span:before{content:"✓ ";color:#006789;font-weight:700}
+/* hero visual */
+.vis{position:relative;max-width:420px;margin:0 auto;width:100%}
+.ring{position:absolute;inset:-14px;border-radius:50%;border:2px dashed #BFDCE6;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pic{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/4.2;background:linear-gradient(135deg,#006789,#9A1330);box-shadow:0 24px 50px rgba(0,103,137,.22)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.fc{position:absolute;background:#FFFFFF;border-radius:14px;padding:10px 14px;box-shadow:0 12px 28px rgba(0,0,0,.14);font-size:12px;color:#5A6B75;animation:bob 5s ease-in-out infinite}
+.fc b{display:block;font-size:18px;color:#9A1330;line-height:1.1}
+.fc1{left:-8px;bottom:26px}.fc2{right:-8px;top:24px;animation-delay:-2.5s}.fc2 b{color:#006789}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+
+/* Stats */
+.stats{background:#006789;color:#FFFFFF;padding:30px 0}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;text-align:center}
+.stat b{display:block;font-size:28px;font-weight:700;line-height:1.1}.stat span{font-size:12.5px;opacity:.9}
+.stat:last-child{grid-column:1/-1}
+.stats small{display:block;text-align:center;font-size:11px;opacity:.75;margin-top:18px}
+
+/* Steps / cards */
+.steps,.progs{display:grid;gap:14px}.progs{grid-template-columns:1fr 1fr;gap:12px}
+.step{background:#FFFFFF;border:1px solid #E3EEF2;border-radius:18px;padding:22px 18px;position:relative;transition:.3s}
+.step:hover,.prog:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(0,103,137,.13)}
+.num{width:34px;height:34px;border-radius:50%;background:#9A1330;color:#FFFFFF;font-weight:600;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.step h3{font-size:16.5px;margin-bottom:6px;color:#006789}.step p{font-size:13.5px;color:#5A6B75}
+.prog{background:#FFFFFF;border-radius:16px;padding:18px 14px;border:1px solid #E3EEF2;text-align:center;transition:.3s;cursor:pointer}
+.prog .ico{width:48px;height:48px;border-radius:50%;background:#FCE6EA;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+.prog .ico svg,.opt .oi svg,.an-ring svg{width:22px;height:22px;stroke:#9A1330;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block}
+.an-ring svg{width:34px;height:34px}
+.btn svg{width:17px;height:17px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.cust label,.note{display:flex;align-items:center;gap:6px}
+.note{justify-content:center}
+.cust label svg,.note svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.prog h3{font-size:14.5px;margin-bottom:4px}.prog p{font-size:12px;color:#5A6B75}
+.about{display:grid;gap:20px;align-items:center}
+.about p{font-size:14px;color:#4A5B65;margin:10px 0}
+.about ul{list-style:none}.about li{font-size:13.5px;padding:4px 0 4px 22px;position:relative}.about li:before{content:"✓";position:absolute;left:0;color:#9A1330;font-weight:700}
+.cta{background:linear-gradient(135deg,#9A1330,#6F0E23);color:#FFFFFF;text-align:center;padding:42px 0}
+.cta h2{font-size:24px}.cta p{font-size:14px;opacity:.9;margin:8px auto 18px;max-width:460px}.cta .btn{background:#FFFFFF;color:#9A1330}
+footer{background:#10222B;color:#B7C7CF;padding:28px 0;font-size:12.5px}footer a{color:#FFFFFF}footer p{margin:4px 0}
+.disc{border:1px solid #28404B;border-radius:12px;padding:12px 14px;margin-bottom:16px;line-height:1.5}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1fr;gap:8px;padding:8px 12px;background:#FFFFFF;box-shadow:0 -6px 20px rgba(0,0,0,.1)}
+.bar .btn{padding:11px 8px;font-size:14px}
+
+/* QUIZ OVERLAY */
+#qz{position:fixed;inset:0;z-index:100;background:linear-gradient(160deg,#F4F9FB,#FFFFFF);display:none;flex-direction:column;overflow:hidden}
+#qz.open{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:scale(1.02)}to{opacity:1;transform:none}}
+.qtop{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:620px;width:100%;margin:0 auto}
+.qb{width:36px;height:36px;border-radius:50%;border:1px solid #D5E6EC;background:#FFFFFF;cursor:pointer;font-size:16px;color:#4A5B65;flex:none}
+.qb:hover{background:#F4F9FB}
+.prog-bar{flex:1;height:6px;border-radius:6px;background:#DDECF1;overflow:hidden}
+.prog-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#006789,#9A1330);border-radius:6px;transition:width .5s ease}
+.qcount{font-size:12px;color:#5A6B75;min-width:56px;text-align:right}
+.qbody{flex:1;overflow-y:auto;padding:6px 14px 16px}
+.qin{max-width:620px;margin:0 auto}
+.slide{animation:slide .45s ease}.slide.back{animation-name:slideb}
+@keyframes slide{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes slideb{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+.qin h2{font-size:21px;margin:8px 0 4px}.qin .hint{font-size:12.5px;color:#5A6B75;margin-bottom:14px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:#FFFFFF;border:1.5px solid #D5E6EC;border-radius:14px;padding:11px 12px;cursor:pointer;font-family:inherit;transition:.25s;animation:up .45s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.opt:hover{border-color:#006789;transform:translateX(3px)}
+.opt .oi{width:44px;height:44px;border-radius:50%;background:#FCE6EA;display:flex;align-items:center;justify-content:center;flex:none;transition:.25s}
+.opt strong{display:block;font-size:14.5px;font-weight:600;color:#1B2A33;line-height:1.2}
+.opt small{display:block;font-size:12px;color:#5A6B75;margin-top:2px;line-height:1.35}
+.opt .ck{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid #BFD3DB;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;transition:.25s}
+.opt.on{border-color:#9A1330;background:#FDF3F5}
+.opt.on .ck{background:#9A1330;border-color:#9A1330;color:#FFFFFF;transform:scale(1.1)}
+.opt.on .oi{background:#FAD5DD}
+.cust{margin-top:12px}
+.cust label{font-size:12px;font-weight:500;color:#4A5B65;display:block;margin-bottom:5px}
+.cust textarea,.fld input{width:100%;font-family:inherit;font-size:14.5px;padding:11px 14px;border:1.5px dashed #BFD3DB;border-radius:14px;outline:none;background:#FFFFFF;resize:none;transition:.25s}
+.cust textarea:focus,.fld input:focus{border-style:solid;border-color:#006789;box-shadow:0 0 0 4px rgba(0,103,137,.1)}
+.fld{margin-bottom:10px}.fld input{border-style:solid}.fld input.err{border-color:#D32F2F}
+.fld label{display:block;font-size:12px;font-weight:500;margin-bottom:4px;color:#4A5B65}
+.form-alert{display:none;margin:8px 0 6px;padding:10px 12px;border-radius:10px;background:#FDF2F2;border:1px solid #F5C2C7;color:#9A1330;font-size:12.5px;font-weight:500;text-align:center}
+.form-alert.show{display:block}
+.qfoot{padding:10px 14px 14px;background:#FFFFFF;border-top:1px solid #E3EEF2}
+.qfoot .btn{display:flex;max-width:620px;margin:0 auto;width:100%}
+.note{font-size:11px;color:#7A8A93;text-align:center;margin-top:8px}
+.big{text-align:center;padding:14px 0}
+.tick{width:76px;height:76px;border-radius:50%;background:#E6F6EE;color:#2EAF6B;font-size:38px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.rec{background:#FFFFFF;border:1px solid #E3EEF2;border-radius:16px;padding:14px;margin:14px 0;text-align:left}
+.rec small{font-size:11px;color:#006789;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.rec b{display:block;font-size:16px;color:#9A1330;margin:2px 0}
+.rec p{font-size:12.5px;color:#5A6B75}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:12px}
+.chips span{font-size:11.5px;background:#F4F9FB;border:1px solid #E3EEF2;padding:5px 10px;border-radius:50px}
+.an-wrap{text-align:center;padding:22px 8px}
+.an-ring{width:84px;height:84px;margin:0 auto 18px;border-radius:50%;position:relative;display:flex;align-items:center;justify-content:center;background:#FFFFFF;box-shadow:0 12px 30px rgba(0,103,137,.14)}
+.an-ring::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:3px solid #E3EEF2;border-top-color:#006789;border-right-color:#9A1330;animation:spin 1s linear infinite}
+.an-ring span{font-size:30px;animation:bob 1.6s ease-in-out infinite}
+.an-bar{height:7px;max-width:340px;margin:14px auto 18px;border-radius:8px;background:#DDECF1;overflow:hidden}
+.an-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#006789,#9A1330);border-radius:8px;animation:anfill 2.3s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes anfill{from{width:8%}to{width:100%}}
+.an-steps{list-style:none;max-width:340px;margin:0 auto;text-align:left;display:grid;gap:8px}
+.an-steps li{display:flex;align-items:center;gap:10px;background:#FFFFFF;border:1px solid #E3EEF2;border-radius:12px;padding:9px 12px;font-size:13px;color:#4A5B65;opacity:0;animation:up .45s ease forwards}
+.an-steps li:nth-child(1){animation-delay:.15s}.an-steps li:nth-child(2){animation-delay:.75s}.an-steps li:nth-child(3){animation-delay:1.35s}
+.an-steps li b{width:20px;height:20px;border-radius:50%;background:#E6F6EE;color:#2EAF6B;font-size:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.an-badge{display:inline-flex;align-items:center;gap:6px;background:#E6F6EE;color:#1F7A4D;font-size:12px;font-weight:600;padding:5px 12px;border-radius:50px;margin-bottom:6px}
+.dial-screen{text-align:center;padding:8px 4px 12px}
+.dial-screen h2{font-size:23px;margin:12px 0 6px}
+.dial-screen .hint{margin-bottom:0}
+.dial-ico{width:54px;height:54px;margin:0 auto;border-radius:50%;border:1.5px dashed #C4D9E2;background:#FFFFFF;display:flex;align-items:center;justify-content:center}
+.dial-ico svg{width:24px;height:24px;stroke:#9A1330;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dial-ring{width:184px;height:184px;margin:22px auto 26px;border-radius:50%;border:1.5px dashed #D8B5BE;padding:13px;display:flex;align-items:center;justify-content:center}
+.dial-inner{width:100%;height:100%;border-radius:50%;background:#FCE6EA;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 2px 10px rgba(154,19,48,.06)}
+.dial-inner b{font-size:46px;font-weight:700;color:#9A1330;line-height:1}
+.dial-inner span{font-size:14px;color:#4A5B65;margin-top:4px;font-weight:500}
+.dial-ctrl{max-width:440px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.dial-step{width:42px;height:42px;border-radius:50%;border:1.5px solid #D5E6EC;background:#FFFFFF;color:#006789;font-size:21px;font-weight:600;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;transition:.2s}
+.dial-step:hover{border-color:#006789;background:#F4F9FB}
+.dial-step:active{transform:scale(.94)}
+.dial-range{-webkit-appearance:none;appearance:none;width:100%;height:7px;border-radius:8px;outline:none;cursor:pointer;background:linear-gradient(90deg,#006789 0%,#9A1330 var(--p,40%),#DDECF1 var(--p,40%),#DDECF1 100%)}
+.dial-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;background:#9A1330;border:3px solid #FFFFFF;box-shadow:0 2px 8px rgba(154,19,48,.38);cursor:pointer;transition:transform .15s}
+.dial-range::-webkit-slider-thumb:hover{transform:scale(1.1)}
+.dial-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#9A1330;border:3px solid #FFFFFF;box-shadow:0 2px 8px rgba(154,19,48,.38);cursor:pointer}
+
+@media(min-width:820px){
+ body{padding-bottom:0}.bar{display:none}.wrap{padding:0 24px}.sec{padding:72px 0}h2{font-size:34px}
+ .hero{padding:56px 0 72px}.hero .wrap{grid-template-columns:1.1fr .9fr;align-items:center;gap:56px}
+ .hero h1{font-size:46px}.lead{font-size:16px}
+ .stat-grid{grid-template-columns:repeat(5,1fr)}.stat:last-child{grid-column:auto}.stat b{font-size:34px}
+ .steps{grid-template-columns:repeat(3,1fr);gap:22px}.progs{grid-template-columns:repeat(4,1fr);gap:18px}
+ .about{grid-template-columns:1fr 1fr;gap:56px}.cta h2{font-size:34px}
+ .qin h2{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.an-steps li{opacity:1;transform:none}.an-bar i{width:100%}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#top">
+    <img src="https://madhavbaug.org/assets/logo.png" alt="Madhavbaug" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex'">
+    <span class="logo-fallback"><i></i>Madhavbaug</span>
+  </a>
+  <button class="btn btn-m" onclick="openQ('')">Take Assessment</button>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag rv"><i class="dot"></i> Madhavbaug Health Assessment</span>
+      <h1 class="rv d1">Heart, Diabetes or BP problem? <span>Talk to a Madhavbaug doctor.</span></h1>
+      <p class="lead rv d2">Answer 9 quick questions. Our team will reach out to set up your tele or video consultation with a Madhavbaug doctor.</p>
+      <div class="who rv d3">
+        <b>Who is this consultation for?</b>
+        <div>
+          <button class="btn btn-m pulse" onclick="openQ('Myself')"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> Myself</button>
+          <button class="btn btn-o" onclick="openQ('A family member')"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Family member</button>
+        </div>
+      </div>
+      <div class="mini rv d4"><span>Tele &amp; video consultation</span><span>Doctor-led care</span></div>
+    </div>
+    <div class="vis rv d2">
+      <div class="ring"></div>
+      <div class="pic"><img src="assets/hero-doctor.jpg" alt="Madhavbaug physician caring for a patient"></div>
+      <div class="fc fc1"><b>350+</b>Clinics &amp; Hospitals</div>
+      <div class="fc fc2"><b>650+</b>Ayurvedic Physicians</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS: all figures from madhavbaug.org homepage -->
+<section class="stats"><div class="wrap">
+  <div class="stat-grid">
+    <div class="stat"><b data-count="1000000">0</b><span>Patients Served</span></div>
+    <div class="stat"><b data-count="600000">0</b><span>Lives Transformed</span></div>
+    <div class="stat"><b data-count="200">0</b><span>Research Papers Published</span></div>
+    <div class="stat"><b data-count="650">0</b><span>Ayurvedic Physicians</span></div>
+    <div class="stat"><b data-count="350">0</b><span>Clinics &amp; Hospitals</span></div>
+  </div>
+  <small>Results based on clinical data; individual outcomes may vary. Source: madhavbaug.org</small>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">How It Works</span><h2>Your Consultation in 3 Simple Steps</h2></div>
+  <div class="steps">
+    <div class="step rv"><div class="num">1</div><h3>Answer 9 quick questions</h3><p>Tell us about the patient's age, weight and health condition in simple options.</p></div>
+    <div class="step rv d1"><div class="num">2</div><h3>Share your contact details</h3><p>Choose tele or video consultation and tell us your name, number and city.</p></div>
+    <div class="step rv d2"><div class="num">3</div><h3>Connect with a doctor</h3><p>A Madhavbaug team member reaches out to set up your consultation.</p></div>
+  </div>
+</div></section>
+
+<section class="sec soft"><div class="wrap">
+  <div class="sec-head rv"><span class="eyebrow">What We Treat</span><h2>Evidence-Based Care for Chronic Conditions</h2></div>
+  <div class="progs">
+    <div class="prog rv" onclick="openQ('')"><div class="ico"><svg viewBox="0 0 24 24"><path d="M19.5 12.572l-7.5 7.428-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"/><path d="M8 12h2l1.2-2.5 1.8 5 1.2-2.5H16"/></svg></div><h3>Heart Disease</h3><p>Non-surgical care to ease heart load.</p></div>
+    <div class="prog rv d1" onclick="openQ('')"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2.7l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div><h3>Diabetes</h3><p>Doctor-led Type 2 diabetes reversal.</p></div>
+    <div class="prog rv d2" onclick="openQ('')"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></svg></div><h3>Hypertension</h3><p>Therapies for the root cause of high BP.</p></div>
+    <div class="prog rv d3" onclick="openQ('')"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/></svg></div><h3>Obesity</h3><p>Medical, sustainable weight management.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap about">
+  <div class="rv">
+    <span class="eyebrow">Why Madhavbaug</span>
+    <h2>Trusted Ayurveda &amp; Modern Medicine Network</h2>
+    <p>Madhavbaug combines ancient healing with modern diagnostics, using root cause analysis, evidence-based Ayurvedic medicine, personalised nutrition and digital health tracking. Founded and led by Dr. Rohit Sane (Founder &amp; CEO).</p>
+  </div>
+  <ul class="rv d1">
+    <li>Powermap Health Risk Assessment, Stress ECG / TMT</li>
+    <li>Sampurna Hruday Shuddhikaran for heart health</li>
+    <li>Panchakarma therapies and personalised diet plans</li>
+    <li>Digital health tracking and regular doctor follow-up</li>
+  </ul>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2 class="rv">Your journey to a healthier life starts here</h2>
+  <p class="rv d1">Answer the quiz and book your tele or video consultation.</p>
+  <button class="btn rv d2" onclick="openQ('')">Take the Assessment</button>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="disc"><b style="color:#FFFFFF">Medical Disclaimer:</b> Madhavbaug programmes are not a replacement for emergency medical care. In case of chest pain, severe breathlessness, stroke symptoms, unconsciousness or any emergency, please visit the nearest hospital immediately.</div>
+  <p>Corporate Office: 1702-1706, 17th Floor, Mahavir Business Park, Opp. Eternity Mall, Teen Haath Naka, LBS Marg, Thane West, Maharashtra 400604</p>
+  <p>©2026 Madhavbaug. All Rights Reserved. <a href="https://madhavbaug.org/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a> • <a href="https://madhavbaug.org/term-and-condition" target="_blank" rel="noopener">Terms of Use</a></p>
+</div></footer>
+
+<div class="bar">
+  <button class="btn btn-m" onclick="openQ('')">Take Assessment</button>
+</div>
+
+<!-- QUIZ OVERLAY -->
+<div id="qz" role="dialog" aria-modal="true" aria-label="Madhavbaug Health Assessment">
+  <div class="qtop">
+    <button class="qb" id="qback" aria-label="Back">←</button>
+    <div class="prog-bar"><i id="qbar"></i></div>
+    <span class="qcount" id="qcnt"></span>
+    <button class="qb" id="qclose" aria-label="Close">✕</button>
+  </div>
+  <div class="qbody"><div class="qin" id="qin"></div></div>
+  <div class="qfoot"><button class="btn btn-m" id="qnext">Continue</button></div>
+</div>
+
+<script>
+/* ===== QUIZ CONTENT: edit questions here =====
+   Each question: k=key, t=title, h=hint, m=multi-select, c=custom input label,
+   o=options [iconKey, title, 1-2 line description] */
+var ICONS={
+ user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+ cake:'<path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/>',
+ age2:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+ heartPulse:'<path d="M19.5 12.572l-7.5 7.428-7.5-7.428A5 5 0 1 1 12 6.006a5 5 0 1 1 7.5 6.572"/><path d="M8 12h2l1.2-2.5 1.8 5 1.2-2.5H16"/>',
+ drop:'<path d="M12 2.7l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+ pulse:'<path d="M3 12h4l2.5-6 4 12 2.5-6H21"/>',
+ scale:'<path d="M12 3v18"/><path d="M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-2.5 6a3 3 0 0 0 5 0L5 7z"/><path d="M19 7l-2.5 6a3 3 0 0 0 5 0L19 7z"/>',
+ wind:'<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+ battery:'<rect x="2" y="7" width="16" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 11v2"/>',
+ droplets:'<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M17 20.5a3.5 3.5 0 0 0 3.5-3.5c0-1-.49-1.95-1.49-2.76-.99-.8-1.7-1.99-2.01-3.24-.3 1.25-1.02 2.44-2.01 3.24-.99.8-1.49 1.75-1.49 2.76a3.5 3.5 0 0 0 3.5 3.5z"/>',
+ alert:'<circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
+ checkCircle:'<circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/>',
+ sprout:'<path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+ hourglass:'<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.17a2 2 0 0 0-.59-1.41L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22"/><path d="M7 2v4.17a2 2 0 0 0 .59 1.41L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/>',
+ pill:'<path d="M10.5 20.5l10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="M8.5 8.5l7 7"/>',
+ clinic:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M12 9v4"/><path d="M10 11h4"/>',
+ leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+ trendDown:'<path d="M22 17l-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+ chat:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ chair:'<path d="M4 11V7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v4"/><path d="M2 13a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v3H2v-3z"/><path d="M5 16v4M19 16v4"/>',
+ walk:'<circle cx="13" cy="4" r="2"/><path d="M13 7l-2 5 4 3 1 5"/><path d="M9 11l2-3 4 2 3 1"/><path d="M7 20l3-5"/>',
+ flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+ utensils:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>',
+ phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+ video:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M22 8l-6 4 6 4V8z"/>',
+ stethoscope:'<path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6v0a6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/>',
+ pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/>',
+ lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+};
+function ic(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONS[k]||ICONS.heartPulse)+'</svg>'}
+
+var Q=[
+{k:'Age',type:'num',ic:'cake',tSelf:'How old are you?',tFam:"How old is the patient?",h:'Age helps us understand the health risk level.',min:18,max:95,def:50,u:'years'},
+{k:'Weight',type:'num',ic:'scale',tSelf:'What is your weight?',tFam:"What is the patient's weight?",h:'Weight helps our doctor plan the right care.',min:30,max:160,def:70,u:'kg'},
+{k:'Main concern',t:'What is your main health concern?',h:'Choose the one that bothers you the most.',m:false,c:'Something else? Describe your problem in your own words',o:[
+ ['heartPulse','Heart problem','Blockage, chest pain, heart failure, or care after angioplasty or bypass'],
+ ['drop','Diabetes','High sugar, prediabetes, or Type 2 diabetes with complications'],
+ ['pulse','High blood pressure','BP stays high, or I depend on daily BP medicines'],
+ ['scale','Weight / obesity','Excess weight or belly fat that is not reducing with diet and exercise']]},
+{k:'Symptoms',t:'What are you experiencing these days?',h:'Tap the option closest to your situation.',m:false,c:'Any other symptom or problem not listed here?',o:[
+ ['wind','Chest pain or breathlessness','Pain or heaviness in the chest, or getting out of breath on light activity'],
+ ['battery','Tiredness or dizziness','Feeling weak, tired or lightheaded through the day'],
+ ['droplets','Excess thirst or urination','Feeling thirsty often, passing urine frequently, or slow-healing wounds'],
+ ['alert','Swelling or numbness','Swollen feet, or tingling and numbness in hands and feet'],
+ ['checkCircle','No symptoms right now','I was diagnosed in a routine test or I want a check-up']]},
+{k:'Duration',t:'Since when have you had this problem?',h:'An approximate time is fine.',m:false,c:'Want to tell us more about how it started?',o:[
+ ['sprout','Recently noticed','Started within the last 6 months'],
+ ['age2','1 to 5 years','Living with it for a few years now'],
+ ['hourglass','More than 5 years','A long-standing condition that is getting harder to control']]},
+{k:'Current treatment',t:'What treatment are you taking right now?',h:'This helps the doctor understand your situation.',m:false,c:'Any other treatment or medicine you are following?',o:[
+ ['pill','Regular medicines','Daily tablets or insulin prescribed by my doctor'],
+ ['clinic','Surgery advised or done','Angioplasty or bypass was advised, or I have already had it'],
+ ['leaf','Ayurveda or home remedies','Trying natural or lifestyle options without regular medicines'],
+ ['help','No treatment yet','I have not consulted a doctor about this problem']]},
+{k:'Goal',t:'What do you want most from this consultation?',h:'Tap the option closest to your situation.',m:false,c:'Anything else you are hoping for?',o:[
+ ['target','Treat the root cause','Understand and fix the cause, not just manage the numbers'],
+ ['trendDown','Reduce my medicines','Lower my dependence on daily tablets or insulin'],
+ ['shield','Avoid surgery or complications','Prevent a heart attack, surgery or complications later on'],
+ ['chat','Expert second opinion','Get an expert view on my reports and current treatment']]},
+{k:'Lifestyle',t:'How would you describe your daily lifestyle?',h:'Tap the option closest to your situation.',m:false,c:'Anything about your routine you would like to add?',o:[
+ ['chair','Mostly sitting','Desk job or very little exercise on most days'],
+ ['walk','Lightly active','Short walks or household work, exercise only sometimes'],
+ ['flame','Regularly active','I walk or exercise daily but my numbers are still not in control'],
+ ['utensils','Diet is a struggle','Irregular meals, sweets, fried or outside food on most days']]},
+{k:'Consultation type',t:'How would you like to consult the doctor?',h:'Pick what is comfortable for you.',m:false,c:'Preferred time to talk, or anything else we should know?',o:[
+ ['phone','Tele consultation','A phone call with a Madhavbaug doctor'],
+ ['video','Video call consultation','A face-to-face video call with a Madhavbaug doctor']]}
+];
+/* Programme shown on result screen (names from madhavbaug.org/treatments) */
+var PROG=['SHS Therapy for Heart Disease','Diabetes Reversal Programme','Hypertension Reversal Programme','Weight Loss Reversal Programme'];
+
+/* REPLACE: lead endpoint (Google Apps Script / Zapier / Make / CRM webhook). Leave '' to test. */
+var ENDPOINT='https://script.google.com/macros/s/AKfycby3zbvjcn8iYrDSerTJ1doK2JkfzFe0E3t6sjGzOvyOMol1V6bYNuZ9yeDux-Tyg04/exec';
+
+var $=function(i){return document.getElementById(i)};
+function sn(v){$('qnext').parentNode.style.display=v?'':'none'}
+/* Step map: -1=who, 0..5=health Q1..Q6, 6=analyzing report, 7=consultation type Q7, 8=form, 9=result */
+var S={who:'',i:-1,a:[],back:false,lock:false,t:null,at:null},total=Q.length,healthCount=total-1;
+
+function qIndex(step){return step<healthCount?step:step===healthCount+1?healthCount:-1}
+function clearQuizTimer(){
+  if(S.t){clearTimeout(S.t);S.t=null}
+  if(S.at){clearTimeout(S.at);S.at=null}
+  S.lock=false;
+}
+function openQ(w){
+  clearQuizTimer();
+  S.who=w||'';
+  S.a=Q.map(function(q){return{s:[],c:'',v:q.def!==undefined?q.def:null}});
+  S.i=S.who?0:-1;
+  S.back=false;
+  $('qz').classList.add('open');
+  document.body.style.overflow='hidden';
+  draw();
+}
+function closeQ(){clearQuizTimer();$('qz').classList.remove('open');document.body.style.overflow=''}
+$('qclose').onclick=closeQ;
+$('qback').onclick=function(){
+  clearQuizTimer();
+  if(S.i===healthCount+1){S.i=healthCount-1;S.back=true;draw();return}
+  if(S.i>-1&&S.i<=total+1){S.i--;S.back=true;if(S.i<0)S.who='';draw()}
+  else closeQ();
+};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('qz').classList.contains('open'))closeQ()});
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ready(){
+  if(S.i===-1||S.i===healthCount)return false;
+  var qi=qIndex(S.i);
+  if(qi>-1){var q=Q[qi],a=S.a[qi];if(q.type==='num')return true;return a.s.length>0||a.c.trim().length>1}
+  return true;
+}
+function draw(){
+  clearQuizTimer();
+  var box=$('qin'),nx=$('qnext'),cls='slide'+(S.back?' back':'');S.back=false;
+  $('qbar').style.width=Math.max(0,(S.i+1)/(total+3)*100)+'%';
+  $('qback').style.visibility=S.i<=-1?'hidden':'visible';
+  sn(true);nx.disabled=false;nx.textContent='Continue';
+  if(S.i===-1){
+    $('qcnt').textContent='';sn(false);
+    box.innerHTML='<div class="'+cls+'"><h2>Who is this consultation for?</h2><p class="hint">We will personalise the questions for the patient.</p><div class="opts">'+
+     [['user','Myself','I am the patient'],['users','A family member','I am booking for someone in my family']].map(function(o,n){return '<button class="opt" style="animation-delay:'+n*.08+'s" onclick="S.who=\''+o[1]+'\';S.i=0;draw()"><span class="oi">'+ic(o[0])+'</span><span><strong>'+o[1]+'</strong><small>'+o[2]+'</small></span></button>'}).join('')+'</div></div>';
+    return;
+  }
+  if(S.i===healthCount){
+    $('qcnt').textContent='Analyzing';sn(false);
+    box.innerHTML='<div class="an-wrap '+cls+'"><div class="an-ring">'+ic('stethoscope')+'</div>'+
+     '<h2>Analyzing your report...</h2>'+
+     '<p class="hint">Please wait while we review your answers and prepare your consultation options.</p>'+
+     '<div class="an-bar"><i></i></div>'+
+     '<ul class="an-steps"><li><b>✓</b>Reviewing age, weight &amp; health history</li><li><b>✓</b>Matching root-cause care focus</li><li><b>✓</b>Preparing Tele &amp; Video consultation</li></ul></div>';
+    S.at=setTimeout(function(){S.at=null;S.i=healthCount+1;draw();$('qin').parentNode.scrollTop=0},2400);
+    return;
+  }
+  var qi=qIndex(S.i);
+  if(qi>-1){
+    var q=Q[qi],a=S.a[qi];
+    $('qcnt').textContent=(qi+1)+'/'+total;
+    if(q.type==='num'){
+      var fam=S.who==='A family member';
+      var title=fam?q.tFam:q.tSelf;
+      var val=a.v!==null?a.v:q.def;
+      a.v=val;
+      var pct=((val-q.min)/(q.max-q.min)*100).toFixed(1)+'%';
+      nx.textContent='Continue →';
+      box.innerHTML='<div class="dial-screen '+cls+'">'+
+       '<div class="dial-ico">'+ic(q.ic)+'</div>'+
+       '<h2>'+title+'</h2><p class="hint">'+q.h+'</p>'+
+       '<div class="dial-ring"><div class="dial-inner"><b id="dval">'+val+'</b><span>'+q.u+'</span></div></div>'+
+       '<div class="dial-ctrl">'+
+       '<button type="button" class="dial-step" id="dminus" aria-label="Decrease">−</button>'+
+       '<input type="range" class="dial-range" id="drange" min="'+q.min+'" max="'+q.max+'" value="'+val+'" style="--p:'+pct+'" aria-label="'+q.k+'">'+
+       '<button type="button" class="dial-step" id="dplus" aria-label="Increase">+</button>'+
+       '</div></div>';
+      var rng=$('drange'),dval=$('dval');
+      function setDial(v){
+        v=Math.max(q.min,Math.min(q.max,Math.round(v)));
+        a.v=v;rng.value=v;dval.textContent=v;
+        rng.style.setProperty('--p',((v-q.min)/(q.max-q.min)*100).toFixed(1)+'%');
+      }
+      rng.oninput=function(){setDial(+this.value)};
+      $('dminus').onclick=function(){setDial(a.v-1)};
+      $('dplus').onclick=function(){setDial(a.v+1)};
+      sn(true);return;
+    }
+    box.innerHTML='<div class="'+cls+'">'+(qi===healthCount?'<span class="an-badge">✓ Report analysis complete</span>':'')+'<h2>'+q.t+'</h2><p class="hint">'+q.h+'</p><div class="opts">'+
+     q.o.map(function(o,n){return '<button class="opt'+(a.s.indexOf(n)>-1?' on':'')+'" style="animation-delay:'+n*.07+'s" data-n="'+n+'"><span class="oi">'+ic(o[0])+'</span><span><strong>'+o[1]+'</strong><small>'+o[2]+'</small></span><span class="ck">✓</span></button>'}).join('')+
+     '</div><div class="cust"><label for="cu">'+ic('pen')+' '+q.c+'</label><textarea id="cu" rows="2" placeholder="Or type your own answer here, then tap Continue">'+esc(a.c)+'</textarea></div></div>';
+    box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+      if(S.lock)return;
+      a.s=[+b.dataset.n];
+      box.querySelectorAll('.opt').forEach(function(x){x.classList.toggle('on',+x.dataset.n===a.s[0])});
+      /* auto-next after selecting an option; if custom text is typed, user taps Continue instead */
+      if(a.c.trim().length<2){S.lock=true;S.t=setTimeout(function(){S.lock=false;S.t=null;S.i++;draw();$('qin').parentNode.scrollTop=0},350)}
+      else sn(true);
+    }});
+    $('cu').oninput=function(){a.c=this.value;sn(ready())};
+    sn(ready());return;
+  }
+  if(S.i===total+1){
+    $('qcnt').textContent='Last step';nx.textContent='Request Consultation';
+    var fam=S.who==='A family member';
+    box.innerHTML='<div class="'+cls+'"><h2>Almost done!</h2><p class="hint">Share your details so our team can reach you.</p>'+
+     '<div class="fld"><label for="fn">'+(fam?"Patient's name":'Your name')+'</label><input id="fn" placeholder="Full name" autocomplete="name"></div>'+
+     '<div class="fld"><label for="fp">Contact number</label><input id="fp" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" autocomplete="tel-national"></div>'+
+     '<div class="fld"><label for="fc">City</label><input id="fc" placeholder="Your city" autocomplete="address-level2"></div>'+
+     '<div class="form-alert" id="qalert" role="alert"></div>'+
+     '<p class="note">'+ic('lock')+' Your details are kept private and used only to contact you about this consultation.</p></div>';
+    return;
+  }
+  /* result */
+  $('qcnt').textContent='';nx.textContent='Back to Home';
+  var c=S.a[2].s[0],prog=c!==undefined?PROG[c]:null;
+  var chips=[];Q.forEach(function(q,n){if(q.type==='num'){chips.push(S.a[n].v+' '+q.u)}else{S.a[n].s.forEach(function(x){chips.push(q.o[x][1])})}});
+  box.innerHTML='<div class="big slide"><div class="tick">✓</div><h2>Thank you, '+esc(S.name.split(' ')[0])+'!</h2>'+
+   '<p class="hint" style="margin-top:6px">Your request has been received. Our team will contact you shortly on '+esc(S.phone)+'.</p>'+
+   '<div class="rec"><small>Based on your answers</small><b>'+(prog||'A Madhavbaug doctor will review your concern')+'</b><p>'+(prog?'Your doctor will discuss the right programme for you during your consultation.':'Your custom note has been shared with our team for review.')+'</p></div>'+
+   '<div class="chips">'+chips.slice(0,9).map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>'+
+   '<p class="note">Not a replacement for emergency care. For chest pain, severe breathlessness or stroke symptoms, go to the nearest hospital immediately.</p>'+
+   '<p class="note"><a href="https://madhavbaug.org/clinic-hospital-locator" target="_blank" rel="noopener" style="color:#006789;font-weight:600">Find your nearest Madhavbaug centre →</a></p></div>';
+}
+$('qnext').onclick=function(){
+  if(S.i<total+1){S.i++;draw();$('qin').parentNode.scrollTop=0;return}
+  if(S.i===total+1){
+    var n=$('fn'),p=$('fp'),c=$('fc'),al=$('qalert'),ok=true;
+    if(al){al.classList.remove('show');al.textContent=''}
+    [n,p,c].forEach(function(x){x.classList.remove('err')});
+    if(n.value.trim().length<2){n.classList.add('err');ok=false}
+    if(!/^[6-9]\d{9}$/.test(p.value.trim())){p.classList.add('err');ok=false}
+    if(c.value.trim().length<2){c.classList.add('err');ok=false}
+    if(!ok)return;
+    S.name=n.value.trim();S.phone=p.value.trim();S.city=c.value.trim();
+    var qs=new URLSearchParams(location.search);
+    var data={for:S.who,name:S.name,phone:S.phone,city:S.city,source:qs.get('utm_source')||'',campaign:qs.get('utm_campaign')||'',page:location.href,answers:{}};
+    Q.forEach(function(q,i){
+      if(q.type==='num'){data.answers[q.k]={selected:[S.a[i].v+' '+q.u],custom:''}}
+      else{data.answers[q.k]={selected:S.a[i].s.map(function(x){return q.o[x][1]}),custom:S.a[i].c.trim()}}
+    });
+    var b=$('qnext');b.disabled=true;b.textContent='Sending...';
+    function resetBtn(){b.disabled=false;b.textContent='Request Consultation'}
+    function showAlert(msg){if(al){al.textContent=msg;al.classList.add('show')}alert(msg)}
+    var fin=function(){S.i=total+2;draw();/* OPTIONAL: fbq('track','Lead'); gtag('event','generate_lead'); */};
+    if(!ENDPOINT){setTimeout(fin,700);return}
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+      .then(function(r){return r.text().then(function(t){try{return JSON.parse(t)}catch(_){return r.ok?{status:'success'}:{status:'error'}}})})
+      .then(function(res){
+        if(res&&res.status==='duplicate'){resetBtn();p.classList.add('err');showAlert(res.message||'You already submitted. Please wait for 24 hours.');return}
+        if(res&&res.status==='error'){resetBtn();showAlert(res.message||'Something went wrong. Please try again.');return}
+        fin();
+      })
+      .catch(function(){resetBtn();showAlert('Something went wrong. Please try again.')});
+    return;
+  }
+  closeQ();window.scrollTo({top:0,behavior:'smooth'});
+};
+
+/* scroll reveal + count-up */
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+var co=new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isIntersecting)return;
+  var el=x.target,end=+el.dataset.count,t0=null;
+  function tick(t){t0=t0||t;var p=Math.min((t-t0)/1800,1);el.textContent=Math.floor(end*(1-Math.pow(1-p,3))).toLocaleString('en-US')+(p>=1?' +':'');if(p<1)requestAnimationFrame(tick)}
+  requestAnimationFrame(tick);co.unobserve(el)})},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el)});
+</script>
+</body>
+</html>
