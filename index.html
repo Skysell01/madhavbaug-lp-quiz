@@ -91,6 +91,39 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdro
 .about{display:grid;gap:20px;align-items:center}
 .about p{font-size:14px;color:#4A5B65;margin:10px 0}
 .about ul{list-style:none}.about li{font-size:13.5px;padding:4px 0 4px 22px;position:relative}.about li:before{content:"✓";position:absolute;left:0;color:#9A1330;font-weight:700}
+
+/* Medical Experts Carousel */
+#experts{border-bottom:1px solid #E8F1F5}
+.experts-wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.exp-stage{position:relative;overflow:hidden;padding:8px 2px 14px}
+.exp-track{display:flex;gap:16px;will-change:transform}
+.exp-card{flex:0 0 calc((100% - 16px)/2);text-align:center;transition:transform .3s ease}
+.exp-card:hover{transform:translateY(-6px)}
+.exp-photo{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#DCE4EC,#EEF3F7);border:1px solid #DDE7EE;box-shadow:0 8px 22px rgba(0,103,137,.08);margin-bottom:12px;display:flex;align-items:center;justify-content:center}
+.exp-photo img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.exp-card:hover .exp-photo img{transform:scale(1.04)}
+.exp-card h3{font-size:15px;font-weight:600;color:#006789;line-height:1.25;margin-bottom:4px}
+.exp-card p{font-size:12.5px;color:#5A6B75;line-height:1.35}
+@media(min-width:640px){.exp-card{flex:0 0 calc((100% - 32px)/3)}}
+@media(min-width:980px){.experts-wrap{padding:0 24px}.exp-card{flex:0 0 calc((100% - 64px)/5)}}
+
+/* Testimonials */
+.testi-grid{display:grid;gap:18px}
+.t-card{background:#FFFFFF;border:1px solid #E3EEF2;border-radius:18px;padding:22px 20px;box-shadow:0 10px 26px rgba(0,103,137,.08);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s}
+.t-card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(0,103,137,.14)}
+.t-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.t-q{width:38px;height:38px;border-radius:50%;background:#FDF2F4;color:#9A1330;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;line-height:1}
+.t-stars{display:flex;gap:3px;font-size:15px;letter-spacing:1px}
+.t-stars span{color:#F5B301}
+.t-stars span.off{color:#DCE3E8}
+.t-text{font-size:13.5px;color:#3E4F59;line-height:1.62;margin-bottom:18px;flex:1}
+.t-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;border-top:1px solid #E3EEF2}
+.t-user{display:flex;align-items:center;gap:10px;min-width:0}
+.t-av{width:40px;height:40px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,#006789,#004D66);color:#FFFFFF;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.t-user b{display:block;font-size:14px;color:#1B2A33;line-height:1.2}
+.t-user small{display:block;font-size:11.5px;color:#5A6B75;margin-top:2px}
+.t-tag{flex-shrink:0;font-size:11px;font-weight:500;color:#006789;background:#F4F9FB;border:1px solid #D5E6EC;padding:4px 10px;border-radius:50px}
+
 .cta{background:linear-gradient(135deg,#9A1330,#6F0E23);color:#FFFFFF;text-align:center;padding:42px 0}
 .cta h2{font-size:24px}.cta p{font-size:14px;opacity:.9;margin:8px auto 18px;max-width:460px}.cta .btn{background:#FFFFFF;color:#9A1330}
 footer{background:#10222B;color:#B7C7CF;padding:28px 0;font-size:12.5px}footer a{color:#FFFFFF}footer p{margin:4px 0}
@@ -181,7 +214,7 @@ footer{background:#10222B;color:#B7C7CF;padding:28px 0;font-size:12.5px}footer a
  .hero h1{font-size:46px}.lead{font-size:16px}
  .stat-grid{grid-template-columns:repeat(5,1fr)}.stat:last-child{grid-column:auto}.stat b{font-size:34px}
  .steps{grid-template-columns:repeat(3,1fr);gap:22px}.progs{grid-template-columns:repeat(4,1fr);gap:18px}
- .about{grid-template-columns:1fr 1fr;gap:56px}.cta h2{font-size:34px}
+ .about{grid-template-columns:1fr 1fr;gap:56px}.testi-grid{grid-template-columns:repeat(3,1fr);gap:22px}.cta h2{font-size:34px}
  .qin h2{font-size:26px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.an-steps li{opacity:1;transform:none}.an-bar i{width:100%}}
@@ -249,6 +282,16 @@ fbq('track', 'PageView');
   <small>Results based on clinical data; individual outcomes may vary. Source: madhavbaug.org</small>
 </div></section>
 
+<!-- MEDICAL EXPERTS -->
+<section class="sec" id="experts">
+  <div class="experts-wrap">
+    <div class="sec-head rv"><span class="eyebrow">Our Leadership &amp; Doctors</span><h2>Meet Our Medical Experts</h2></div>
+    <div class="exp-stage rv d1" id="expStage">
+      <div class="exp-track" id="expTrack"></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec"><div class="wrap">
   <div class="sec-head rv"><span class="eyebrow">How It Works</span><h2>Your Consultation in 3 Simple Steps</h2></div>
   <div class="steps">
@@ -281,6 +324,48 @@ fbq('track', 'PageView');
     <li>Digital health tracking and regular doctor follow-up</li>
   </ul>
 </div></section>
+
+<!-- TESTIMONIALS -->
+<section class="sec soft" id="testimonials">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="eyebrow">Patient Stories</span><h2>Trusted by Patients Across India</h2><p>Real experiences from patients who chose Madhavbaug's integrated care.</p></div>
+    <div class="testi-grid">
+      <article class="t-card rv">
+        <div class="t-top">
+          <div class="t-q" aria-hidden="true">&#10077;</div>
+          <div class="t-stars" aria-label="5 out of 5 stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        </div>
+        <p class="t-text">&ldquo;I was advised bypass surgery, but Madhavbaug&rsquo;s therapies improved my heart pumping naturally. Today I walk 5 km daily without breathlessness.&rdquo;</p>
+        <div class="t-foot">
+          <div class="t-user"><span class="t-av">MJ</span><div><b>Mahesh Joshi</b><small>58 &bull; Thane</small></div></div>
+          <span class="t-tag">Heart Disease</span>
+        </div>
+      </article>
+      <article class="t-card rv d1">
+        <div class="t-top">
+          <div class="t-q" aria-hidden="true">&#10077;</div>
+          <div class="t-stars" aria-label="5 out of 5 stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span></div>
+        </div>
+        <p class="t-text">&ldquo;Within 6 months my sugar levels normalised and my doctor reduced my medicines to almost zero. The diet plan was easy to follow at home.&rdquo;</p>
+        <div class="t-foot">
+          <div class="t-user"><span class="t-av">SK</span><div><b>Sunita Kulkarni</b><small>44 &bull; Mumbai</small></div></div>
+          <span class="t-tag">Type 2 Diabetes</span>
+        </div>
+      </article>
+      <article class="t-card rv d2">
+        <div class="t-top">
+          <div class="t-q" aria-hidden="true">&#10077;</div>
+          <div class="t-stars" aria-label="4 out of 5 stars"><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span class="off">&#9733;</span></div>
+        </div>
+        <p class="t-text">&ldquo;Lost 14 kg in 5 months with their BMR-based diet and guided exercise. No crash dieting &mdash; just a scientific, sustainable routine.&rdquo;</p>
+        <div class="t-foot">
+          <div class="t-user"><span class="t-av">PS</span><div><b>Prakash Shinde</b><small>50 &bull; Nagpur</small></div></div>
+          <span class="t-tag">Obesity</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section class="cta"><div class="wrap">
   <h2 class="rv">Your journey to a healthier life starts here</h2>
@@ -563,6 +648,85 @@ var co=new IntersectionObserver(function(e){e.forEach(function(x){if(!x.isInters
   function tick(t){t0=t0||t;var p=Math.min((t-t0)/1800,1);el.textContent=Math.floor(end*(1-Math.pow(1-p,3))).toLocaleString('en-US')+(p>=1?' +':'');if(p<1)requestAnimationFrame(tick)}
   requestAnimationFrame(tick);co.unobserve(el)})},{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(function(el){co.observe(el)});
+
+/* ===== Meet Our Medical Experts (5-card left-to-right loop) ===== */
+(function(){
+  var EXPERTS=[
+    {name:'Dr. Priyadarshini Bhalekar',role:'Zonal Medical Head',initials:'PB',img:'assets/expert-priyadarshini.jpg'},
+    {name:'Dr. Pravin Ghadigaonkar',role:'Head Of Medical Operations',initials:'PG',img:'assets/expert-pravin.jpg'},
+    {name:'Dr. Cinni Vijay Pandey',role:'Regional Medical Head',initials:'CP',img:'assets/expert-cinni.jpg'},
+    {name:'Dr. Bipin',role:'Medical Expert',initials:'DB',img:'assets/expert-bipin.jpg'},
+    {name:'Dr Gurudatta Amin',role:'Chief Medical Officer',initials:'GA',img:'assets/expert-gurudatta.jpg'}
+  ];
+  var stage=document.getElementById('expStage'),track=document.getElementById('expTrack');
+  if(!stage||!track)return;
+
+  function placeholderSvg(initials){
+    var svg="<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'>"
+      +"<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#DCE5ED'/><stop offset='100%' stop-color='#EEF4F8'/></linearGradient></defs>"
+      +"<rect width='300' height='300' fill='url(#g)'/>"
+      +"<circle cx='150' cy='112' r='44' fill='#B9CAD6'/>"
+      +"<path d='M74 268c8-46 38-74 76-74s68 28 76 74' fill='#B9CAD6'/>"
+      +"<text x='150' y='125' text-anchor='middle' font-family='Poppins,Arial,sans-serif' font-size='32' font-weight='600' fill='#006789'>"+initials+"</text>"
+      +"</svg>";
+    return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
+  }
+
+  var items=[];
+  for(var r=0;r<3;r++){for(var i=0;i<EXPERTS.length;i++){items.push(EXPERTS[i]);}}
+  track.innerHTML=items.map(function(d){
+    var ph=placeholderSvg(d.initials);
+    var src=d.img||ph;
+    return '<article class="exp-card">'
+      +'<div class="exp-photo"><img src="'+src+'" alt="'+d.name+'" onerror="this.onerror=null;this.src=\''+ph+'\'"></div>'
+      +'<h3>'+d.name+'</h3>'
+      +'<p>'+d.role+'</p>'
+      +'</article>';
+  }).join('');
+
+  var idx=EXPERTS.length,moving=false,timer=null;
+  function getStep(){
+    var card=track.children[0];
+    if(!card)return 0;
+    var gap=parseFloat(getComputedStyle(track).gap)||16;
+    return card.getBoundingClientRect().width+gap;
+  }
+  function setPos(animate){
+    track.style.transition=animate?'transform .7s cubic-bezier(.22,1,.36,1)':'none';
+    track.style.transform='translate3d('+(-idx*getStep())+'px,0,0)';
+  }
+  function stepLeftToRight(){
+    if(moving||document.hidden)return;
+    moving=true;
+    idx--;
+    setPos(true);
+  }
+  track.addEventListener('transitionend',function(e){
+    if(e.propertyName!=='transform')return;
+    moving=false;
+    if(idx<=0){
+      idx=EXPERTS.length;
+      setPos(false);
+      void track.offsetWidth;
+    }
+  });
+
+  function start(){
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    stop();
+    timer=setInterval(stepLeftToRight,2600);
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null;}}
+
+  setPos(false);
+  start();
+  stage.addEventListener('mouseenter',stop);
+  stage.addEventListener('mouseleave',start);
+  window.addEventListener('resize',function(){moving=false;setPos(false);});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){stop();moving=false;}else{setPos(false);start();}
+  });
+})();
 </script>
 </body>
 </html>
